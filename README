@@ -1,0 +1,72 @@
+# 📦 CalculaTaxa C# via STDIN/STDOUT
+
+Este projeto em **C# (.NET 9)**  calcula o imposto a ser pago sobre lucros ou prejuízos de operações no mercado financeiro de ações. 
+Ele recebe dados pela **entrada padrão (stdin)** e retorna o processamento pela **saída padrão (stdout)**.  
+
+---
+
+Problema-alvo -
+
+Ler operações de compra/venda em JSON e calcular imposto por operação.
+
+Suportar um único array no input inteiro ou vários arrays "um por linha".
+
+Produzir uma linha de saída por linha de entrada, cada uma sendo um JSON com a lista de { "tax": <valor> }.
+
+Principais decisões -
+
+Por ter a possibilidade de múltiplos arrays de operações (um por linha) ou apenas uma única operação, utilizo Regex para caso tenha a necessidade de separa-los, assim fazendo operações individuais.
+
+Estado por cenário: utilizo uma classe PositionState, que é resetada por linha (cada array é independente). Isso evita vazamento de dados entre cenários.
+
+# Estrutura principal do projeto:
+
++---src
+|   \---CalculaTaxa
+|       |   CalculaTaxa.csproj      -> config do projeto .NET
+|       |   Program.cs              -> ponto de entrada (Main)
+|       |
+|       +---Infrastructure
+|       |   \---Serialization
+|       |           GlobalJsonOptions.cs         -> opções globais de JSON
+|       |           DecimalTwoPlacesConverter.cs -> converte decimal
+|       +---models
+|       |       Operation.cs        -> modelo de operação (entrada)
+|       |       TaxOut.cs           -> modelo de resultado (saída)
+|       +---services
+|       |       TaxProgram.cs       -> lógica principal (processa/calcula)
+|       
++---tests
+|     \---CalculaTaxa.Tests
+|         |   CalculaTaxa.Tests.csproj -> config dos testes
+|         |   EndToEndTests.cs         -> testes cobertura end2end
+|         |   UnitTests.cs             -> testes unitários
+|         
+|--- CalculaTaxa.sln                   -> solução
+|--- README                            -> documentação
+        
+
+### 🚀 Como Rodar o Projeto
+
+#### Pré-requisitos
+- [.NET 9 SDK](https://dotnet.microsoft.com/download)
+
+#### Passos para executá-lo
+
+# É necessário que os códigos a serem executados e o JSON para leitura esteja dentro da raiz
+src\CalculaTaxa
+
+# Restaurar pacotes
+dotnet restore
+
+# Montar o projeto
+dotnet build
+
+# Rodar a aplicação com output via terminal
+dotnet run < input.json
+
+# Ou rodar a aplicação com output em um novo json
+dotnet run < input.json > output.json
+
+# Rodar os testes
+dotnet test
